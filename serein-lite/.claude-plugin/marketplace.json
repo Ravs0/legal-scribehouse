@@ -1,0 +1,11 @@
+{
+  "name": "serein-lite",
+  "owner": { "name": "serein-lite" },
+  "plugins": [
+    {
+      "name": "serein-lite",
+      "source": "./",
+      "description": "Per-turn Undo, 'asks first' permission levels and two skills, pruned from the Serein Mac app."
+    }
+  ]
+}

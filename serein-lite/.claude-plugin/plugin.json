@@ -1,0 +1,7 @@
+{
+  "name": "serein-lite",
+  "version": "0.1.0",
+  "description": "Serein's safety net for Claude Code: per-turn Undo, 'asks first' permission levels, and two skills (explain-visually, ui-sdk). Pruned from the Serein Mac app.",
+  "license": "MIT",
+  "keywords": ["undo", "permissions", "safety", "snapshots", "skills"]
+}
