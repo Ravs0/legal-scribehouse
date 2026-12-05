@@ -8,6 +8,7 @@ import { SERVICES } from '@/data/services';
 import { SERVICE_DETAILS } from '@/data/serviceDetails';
 import { MARKETS } from '@/data/markets';
 import { FAQS } from '@/data/faqs';
+import { TEAM } from '@/data/team';
 
 export const SITE_URL = 'https://obiters.com';
 
@@ -35,6 +36,7 @@ const organization = {
   email: SITE.email,
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'SG' },
   areaServed: MARKET_NAMES.map((name) => ({ '@type': 'Country', name })),
+  founder: TEAM.filter((p) => p.role === 'Co-founder').map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),
   knowsAbout: SERVICES.map((s) => s.title),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -120,7 +122,7 @@ export function getPageMeta(pathname: string): PageMeta {
   const fixed: Record<string, [string, string]> = {
     '/about': ['About', `${SITE.name} helps small and growing product businesses sell into Southeast Asia, without a legal department.`],
     '/compare': ['Export lawyer options for Southeast Asia compared', 'Going it alone, a local firm in each country, a large international firm, or one trade counsel on fixed fees: when each makes sense for a small exporter entering ASEAN.'],
-    '/team': ['Our team', 'A small team of lawyers in Singapore and Kuala Lumpur. The person on your first call stays on your file to the end.'],
+    '/team': ['Our team', `${SITE.name} is run by its co-founders, ${TEAM.map((p) => p.name).join(', ')}. The person on your first call stays on your file to the end.`],
     '/insights': ['Insights', 'Plain-English guides to ASEAN trade rules for small exporters.'],
     '/privacy': ['Privacy policy', `How ${SITE.name} handles personal data.`],
     '/terms': ['Terms of use', `Terms of use for the ${SITE.name} website.`],

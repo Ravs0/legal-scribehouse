@@ -110,8 +110,8 @@ const Item = ({ p, i, open, setOpen }: { p: Person; i: number; open: boolean; se
                 <span className="desk-role">{p.role}</span>
               </span>
               <span className="desk-face desk-face-back">
-                <span className="desk-focus">{p.focus}</span>
-                <span className="desk-adm">{p.admitted}</span>
+                <span className="desk-focus">{p.focus ?? `${p.role}, Obiters`}</span>
+                {p.admitted && <span className="desk-adm">{p.admitted}</span>}
               </span>
             </span>
           </span>
@@ -159,7 +159,7 @@ export const Desk = () => {
             <span>§ 01 your desk</span>
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#E8590C]" />
           </p>
-          <p className="desk-mono">3 lawyers · singapore · kuala lumpur</p>
+          <p className="desk-mono">3 co-founders · singapore</p>
         </div>
         <h2 id="desk-title" className="desk-title section-title mt-4">
           <span className="sr-only">01 Your desk. </span>The people on your file.

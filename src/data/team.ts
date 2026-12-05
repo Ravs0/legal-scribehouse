@@ -1,21 +1,21 @@
 /**
- * PLACEHOLDER TEAM. Replace every entry with real people (name, role, admissions, photo) before launch,
- * then set PLACEHOLDER = false to remove the "Sample" badge.
- * `photo` is a path under /public (e.g. '/team/partner.jpg'); leave undefined to show the neutral frame.
+ * The people on the file. Names and roles confirmed by the firm.
+ * Add base, focus and admissions (bar admissions, past roles) for each person once confirmed, and a photo
+ * (a path under /public, e.g. '/team/nikunj-agrawal.jpg'); without one the card shows a neutral frame.
  */
-export const PLACEHOLDER = true;
+export const PLACEHOLDER = false;
 
 export interface Person {
   name: string;
   role: string;
-  base: string;
-  focus: string;
-  admitted: string;
+  base?: string;
+  focus?: string;
+  admitted?: string;
   photo?: string;
 }
 
 export const TEAM: Person[] = [
-  { name: 'Partner name', role: 'Founding partner', base: 'Singapore', focus: 'Market entry and distributor contracts', admitted: 'Admitted in Singapore and New South Wales' },
-  { name: 'Counsel name', role: 'Counsel', base: 'Singapore', focus: 'Customs, HS classification and FTAs', admitted: 'Former customs ruling officer' },
-  { name: 'Associate name', role: 'Senior associate', base: 'Kuala Lumpur', focus: 'Product registration and trademarks', admitted: 'Admitted in Malaysia' },
+  { name: 'Nikunj Agrawal', role: 'Co-founder' },
+  { name: 'Nimisha Tripathi', role: 'Co-founder' },
+  { name: 'Sandarsh Saxena', role: 'Co-founder' },
 ];
