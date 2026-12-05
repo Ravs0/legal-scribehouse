@@ -1,4 +1,5 @@
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
+import { SITE } from '@/config/site';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Check, Flag, Inbox, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -45,7 +46,7 @@ export const PortalHome = () => {
   const list = matters.data ?? [];
   return (
     <div className="space-y-6">
-      <PageHead title={`Hello, ${me.name.split(' ')[0]}.`} sub="Your matters with Straitline, and everything we've shared with you." />
+      <PageHead title={`Hello, ${me.name.split(' ')[0]}.`} sub={`Your matters with ${SITE.name}, and everything we've shared with you.`} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
         {matters.isLoading && <Panel className="md:col-span-2"><Loading rows={2} /></Panel>}
         {!matters.isLoading && list.length === 0 && <Panel className="md:col-span-2"><Empty title="No matters yet" help="Your matters will show here once the firm opens one." /></Panel>}
@@ -74,7 +75,7 @@ export const PortalHome = () => {
           <ul className="divide-y divide-border">
             {(updates.data ?? []).map((u) => (
               <li key={u.id} className="px-4 py-3.5">
-                <p className="type-meta text-muted-foreground">{people.data?.find((p) => p.id === u.author_id)?.name ?? 'Straitline'} · {fmtAgo(u.created_at)} · {list.find((m) => m.id === u.matter_id)?.reference}</p>
+                <p className="type-meta text-muted-foreground">{people.data?.find((p) => p.id === u.author_id)?.name ?? SITE.name} · {fmtAgo(u.created_at)} · {list.find((m) => m.id === u.matter_id)?.reference}</p>
                 <p className="type-body-md mt-1">{u.body}</p>
               </li>
             ))}

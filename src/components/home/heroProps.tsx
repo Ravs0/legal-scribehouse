@@ -118,7 +118,7 @@ export const ShippingContainer = ({ className }: { className?: string }) => (
     <rect x="120" y="40" width="168" height="54" rx="3" fill="#0A3B41" opacity=".85" />
     <text x="204" y="64" textAnchor="middle" fontFamily="Geist Mono, monospace" fontSize="17" fontWeight="600" letterSpacing="3" fill="#F4EEE6">STRT 040412</text>
     <text x="204" y="84" textAnchor="middle" fontFamily="Geist Mono, monospace" fontSize="11" letterSpacing="2" fill="#A9C9C8">22G1 · 30,480 KG</text>
-    <text x="150" y="250" fontFamily="Sora, sans-serif" fontSize="34" fontWeight="800" letterSpacing="4" fill="#F4EEE6" opacity=".14">STRAITLINE</text>
+    <text x="150" y="250" fontFamily="Sora, sans-serif" fontSize="34" fontWeight="800" letterSpacing="4" fill="#F4EEE6" opacity=".14">OBITERS</text>
   </svg>
 );
 

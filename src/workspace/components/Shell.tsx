@@ -1,4 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react';
+import { SITE } from '@/config/site';
+import { BrandMark } from '@/components/site/BrandMark';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpenText, Briefcase, Building2, Inbox, LayoutDashboard, LogOut, Menu, RotateCcw, ScrollText, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -23,8 +25,8 @@ const NAV: { to: string; label: string; icon: typeof Briefcase; show: (u: Person
 
 export const Mark = ({ label = 'Workspace', to = '/workspace' }: { label?: string; to?: string }) => (
   <Link to={to} className="flex min-h-11 min-w-0 items-center gap-2.5">
-    <span aria-hidden="true" className="btn-filled flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] font-display text-[15px] font-semibold text-primary-foreground">S</span>
-    <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.02em]">Straitline</span>
+    <BrandMark className="h-8 w-8 rounded-[10px]" />
+    <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.02em]">{SITE.name}</span>
     <span className="type-meta rounded-full border border-border px-2 py-0.5 text-muted-foreground">{label}</span>
   </Link>
 );

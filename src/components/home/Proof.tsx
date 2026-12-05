@@ -1,4 +1,5 @@
 import { PointerEvent, useEffect, useRef, useState } from 'react';
+import { SITE } from '@/config/site';
 import { PLACEHOLDER, STATS, TESTIMONIALS } from '@/data/proof';
 import { CountUp } from '@/components/motion/CountUp';
 import { useInView } from '@/hooks/useInView';
@@ -74,7 +75,7 @@ export const Proof = () => {
                 <span className="pl-tape" aria-hidden="true" />
                 <div className="pl-sway">
                   <figure className="pl-paper receipt-edge" tabIndex={0}>
-                    <div className="pl-slip-head type-mono-sm"><span>Straitline · client note</span><span>No. {String(14 + i * 13).padStart(3, '0')}</span></div>
+                    <div className="pl-slip-head type-mono-sm"><span>{SITE.name} · client note</span><span>No. {String(14 + i * 13).padStart(3, '0')}</span></div>
                     <blockquote className="pl-quote">{t.quote}</blockquote>
                     <figcaption className="pl-cap">
                       <span className="pl-who">{t.who}</span>

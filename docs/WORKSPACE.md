@@ -1,4 +1,4 @@
-# Straitline workspace, client portal, blog and database
+# Obiters workspace, client portal, blog and database
 
 This document covers the parts of the site that sit behind sign-in, the publishing workflow for articles, the
 database structure, and the access levels. Design notes for the public site are in `DESIGN.md`.

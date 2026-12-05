@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SITE } from '@/config/site';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -53,7 +54,7 @@ const Login = () => {
                 <Lock className="h-5 w-5" aria-hidden="true" />
               </span>
               <h1 id="login-title" className="type-headline-sm mt-5">Sign in</h1>
-              <p className="type-body-sm mt-1 text-muted-foreground">For the Straitline team and clients with portal access.</p>
+              <p className="type-body-sm mt-1 text-muted-foreground">For the {SITE.name} team and clients with portal access.</p>
               <div className="mt-6 space-y-5">
                 <Field label="Email" error={f.error('email')}>
                   <TextInput type="email" autoComplete="email" {...f.field('email')} value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -66,7 +67,7 @@ const Login = () => {
               <Button type="submit" size="lg" className="mt-7 w-full" disabled={busy}>
                 {busy ? 'Signing in…' : 'Sign in'}
               </Button>
-              <p className="type-meta mt-auto pt-6 text-muted-foreground">Access is set by the firm. Ask your Straitline contact if you need an account.</p>
+              <p className="type-meta mt-auto pt-6 text-muted-foreground">Access is set by the firm. Ask your {SITE.name} contact if you need an account.</p>
             </form>
 
             {BACKEND === 'demo' && (

@@ -17,15 +17,11 @@ import { SITE } from '@/config/site';
 import { INSIGHT_LINKS, SECTIONS } from '@/config/nav';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { cn } from '@/lib/utils';
+import { BrandMark } from '@/components/site/BrandMark';
 
 export const Wordmark = ({ withDescriptor = false }: { withDescriptor?: boolean }) => (
   <span className="flex items-center gap-2">
-    <span
-      aria-hidden="true"
-      className="btn-filled flex h-7 w-7 items-center justify-center rounded-lg font-display text-[14px] font-semibold text-primary-foreground"
-    >
-      {SITE.name[0]}
-    </span>
+    <BrandMark className="h-7 w-7 rounded-lg" />
     <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.02em]">{SITE.name}</span>
     {withDescriptor && (
       <span className="type-label-md hidden border-l border-border pl-2.5 font-medium text-muted-foreground xl:inline">{SITE.descriptor}</span>

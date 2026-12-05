@@ -36,12 +36,12 @@ interface State {
 }
 
 const PEOPLE: Person[] = [
-  { id: 'u-owner', name: 'Ravi Menon', email: 'owner@demo.straitline', role: 'owner', title: 'Managing partner', base_city: 'Singapore' },
-  { id: 'u-partner', name: 'Mei Lin Tan', email: 'partner@demo.straitline', role: 'partner', title: 'Partner, contracts', base_city: 'Singapore' },
-  { id: 'u-counsel', name: 'Daniel Koh', email: 'counsel@demo.straitline', role: 'lawyer', title: 'Counsel, customs & FTAs', base_city: 'Singapore' },
-  { id: 'u-associate', name: 'Aisha Rahman', email: 'associate@demo.straitline', role: 'lawyer', title: 'Senior associate, registration', base_city: 'Kuala Lumpur' },
-  { id: 'u-para', name: 'Priya Nair', email: 'paralegal@demo.straitline', role: 'paralegal', title: 'Paralegal', base_city: 'Singapore' },
-  { id: 'u-editor', name: 'Sam Ortiz', email: 'editor@demo.straitline', role: 'editor', title: 'Content editor', base_city: 'Remote' },
+  { id: 'u-owner', name: 'Ravi Menon', email: 'owner@demo.obiters', role: 'owner', title: 'Managing partner', base_city: 'Singapore' },
+  { id: 'u-partner', name: 'Mei Lin Tan', email: 'partner@demo.obiters', role: 'partner', title: 'Partner, contracts', base_city: 'Singapore' },
+  { id: 'u-counsel', name: 'Daniel Koh', email: 'counsel@demo.obiters', role: 'lawyer', title: 'Counsel, customs & FTAs', base_city: 'Singapore' },
+  { id: 'u-associate', name: 'Aisha Rahman', email: 'associate@demo.obiters', role: 'lawyer', title: 'Senior associate, registration', base_city: 'Kuala Lumpur' },
+  { id: 'u-para', name: 'Priya Nair', email: 'paralegal@demo.obiters', role: 'paralegal', title: 'Paralegal', base_city: 'Singapore' },
+  { id: 'u-editor', name: 'Sam Ortiz', email: 'editor@demo.obiters', role: 'editor', title: 'Content editor', base_city: 'Remote' },
   { id: 'u-client', name: 'Jess Walker', email: 'jess@fernleaf.example', role: 'client', title: 'Operations lead, Fernleaf Skincare', client_ids: ['c-fernleaf'] },
 ];
 

@@ -1,5 +1,5 @@
 -- =====================================================================================================
--- Straitline workspace: access levels, clients, matters, tasks, work updates, documents, enquiries,
+-- Obiters workspace: access levels, clients, matters, tasks, work updates, documents, enquiries,
 -- editorial workflow for published content, and an audit log.
 --
 -- Access ladder (highest first). A person has exactly one firm role; client users have role 'client'

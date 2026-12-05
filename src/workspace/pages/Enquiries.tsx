@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SITE } from '@/config/site';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Inbox, Mail } from 'lucide-react';
@@ -130,7 +131,7 @@ const Enquiries = () => {
                 <TextArea rows={3} value={note} onChange={(e) => setNote(e.target.value)} onBlur={() => note !== (current.internal_note ?? '') && act(() => repo.updateEnquiry(current.id, { internal_note: note }), 'Note saved')} />
               </Field>
               <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
-                <Button asChild variant="outline" icon="leading"><a href={`mailto:${current.email}?subject=${encodeURIComponent('Your enquiry to Straitline')}`}><Mail /> Reply by email</a></Button>
+                <Button asChild variant="outline" icon="leading"><a href={`mailto:${current.email}?subject=${encodeURIComponent(`Your enquiry to ${SITE.name}`)}`}><Mail /> Reply by email</a></Button>
                 {can.convertEnquiry(me) && current.status !== 'converted' && (
                   <Button icon="trailing" onClick={() => setConverting(true)}>Open a matter <ArrowRight /></Button>
                 )}
