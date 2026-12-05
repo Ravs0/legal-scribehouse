@@ -159,7 +159,7 @@ export const Desk = () => {
             <span>§ 01 your desk</span>
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#E8590C]" />
           </p>
-          <p className="desk-mono">3 co-founders · singapore</p>
+          <p className="desk-mono">3 co-founders · india</p>
         </div>
         <h2 id="desk-title" className="desk-title section-title mt-4">
           <span className="sr-only">01 Your desk. </span>The people on your file.

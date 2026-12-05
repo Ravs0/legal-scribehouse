@@ -9,6 +9,7 @@ import { SERVICE_DETAILS } from '@/data/serviceDetails';
 import { MARKETS } from '@/data/markets';
 import { FAQS } from '@/data/faqs';
 import { TEAM } from '@/data/team';
+import { BLOG_POSTS, getBlogPost } from '@/lib/blog';
 
 export const SITE_URL = 'https://obiters.com';
 
@@ -119,6 +120,34 @@ export function getPageMeta(pathname: string): PageMeta {
     if (m) return plain(`Exporting to ${m.name}: regulators, registration and customs`, m.snapshot, `/markets/${m.code.toLowerCase()}`);
   }
 
+  if (path === '/blog') {
+    return plain('Blog', 'Notes on Southeast Asian trade and investment from the Obiters team.', path);
+  }
+
+  const blog = path.match(/^\/blog\/([^/]+)$/);
+  if (blog) {
+    const post = getBlogPost(blog[1]);
+    if (post) {
+      const author = { '@type': 'Person', name: post.author, ...(post.authorRole ? { jobTitle: `${post.authorRole}, ${SITE.name}` } : {}) };
+      return {
+        title: suffix(post.title),
+        description: post.summary,
+        canonical: url(path),
+        jsonLd: graph(organization, {
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.summary,
+          datePublished: post.date,
+          author,
+          publisher: { '@id': `${SITE_URL}/#firm` },
+          mainEntityOfPage: url(path),
+          ...(post.image ? { image: `${SITE_URL}${post.image}` } : {}),
+          keywords: post.tags.join(', '),
+        }),
+      };
+    }
+  }
+
   const fixed: Record<string, [string, string]> = {
     '/about': ['About', `${SITE.name} helps small and growing product businesses sell into Southeast Asia, without a legal department.`],
     '/compare': ['Export lawyer options for Southeast Asia compared', 'Going it alone, a local firm in each country, a large international firm, or one trade counsel on fixed fees: when each makes sense for a small exporter entering ASEAN.'],
@@ -144,6 +173,8 @@ export function prerenderPaths(): string[] {
     '/about',
     '/compare',
     '/team',
+    '/blog',
+    ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
     '/insights',
     '/privacy',
     '/terms',

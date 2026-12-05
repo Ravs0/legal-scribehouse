@@ -34,6 +34,7 @@ import MarketsPage, { MarketDetail } from "./pages/MarketsPage";
 import TeamPage from "./pages/TeamPage";
 import LegalPage from "./pages/Legal";
 import Compare from "./pages/Compare";
+import { BlogArticle, BlogIndex } from "./pages/Blog";
 import { Outlet } from "react-router-dom";
 import { lazy, Suspense, type ReactNode } from "react";
 
@@ -92,6 +93,8 @@ export const AppRoutes = () => (
           <Route path="/markets/:code" element={<MarketDetail />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/compare" element={<Compare />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogArticle />} />
           <Route path="/privacy" element={<LegalPage doc="privacy" />} />
           <Route path="/terms" element={<LegalPage doc="terms" />} />
           <Route path="/disclaimer" element={<LegalPage doc="disclaimer" />} />

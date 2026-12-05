@@ -7,6 +7,7 @@ export const SECTIONS = [
 ];
 
 export const INSIGHT_LINKS = [
+  { to: '/blog', label: 'Blog' },
   { to: '/insights', label: 'All insights' },
   { to: '/guides', label: 'Guides' },
   { to: '/briefings', label: 'Briefings' },
