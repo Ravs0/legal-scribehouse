@@ -25,4 +25,32 @@ export const FAQS = [
     q: 'What does it cost?',
     a: 'The first call is free. After it we quote a fixed fee for each job, in writing, before any work starts. There is no hourly billing, and local counsel is included in the quote where a market needs it.',
   },
+  {
+    q: 'What does an export lawyer do for a small business?',
+    a: "They make sure the way you enter a market, the contracts you sign, your customs paperwork, product approvals and trademarks are right before goods ship, so you don't lose money at the border or lose your brand to a partner.",
+  },
+  {
+    q: "Is it safe to sign the distributor's contract as it is?",
+    a: 'Usually not without a review. Distributor templates often give the distributor long exclusivity, hard-to-exit terms and control of your registrations. A review is a fixed-fee job, quoted before we start.',
+  },
+  {
+    q: 'Can my distributor own my product registration?',
+    a: 'In some markets the local licence holder must be a local company, often the distributor. If so, the contract should say the registration moves to you or your next partner if the relationship ends.',
+  },
+  {
+    q: 'Do I need to register my trademark before exporting to Southeast Asia?',
+    a: 'Yes, ideally before you talk to distributors. Most ASEAN countries are first-to-file, so whoever files first owns the mark.',
+  },
+  {
+    q: 'How do I avoid my goods being held at customs?',
+    a: 'Get the HS code right for the destination country, check which permits that code triggers, and keep origin documents ready if you claim a free trade agreement rate.',
+  },
+  {
+    q: 'Can you help with just one thing, like a contract review?',
+    a: 'Yes. You can hire us for one job, or for the whole route from structure to first shipment.',
+  },
+  {
+    q: 'Which countries do you cover?',
+    a: 'All ten ASEAN markets: Singapore, Malaysia, Indonesia, Thailand, Vietnam, the Philippines, Cambodia, Laos, Myanmar and Brunei, with local counsel where local-law advice is needed.',
+  },
 ];

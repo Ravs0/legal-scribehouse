@@ -48,10 +48,7 @@ const About = () => (
               a cosmetic in Indonesia, and how to prove origin for a lower tariff. Small exporters usually find out the
               hard way.
             </p>
-            <p>
-              We close that gap: market-entry structure, contracts, customs and FTAs, product registration, trademarks
-              and dispute planning, explained clearly and priced up front.
-            </p>
+            <p>We close that gap. {SITE.summary}</p>
           </div>
         </Reveal>
         <div className="stack-gap col-span-4 grid grid-cols-2 md:col-span-12 lg:col-span-5 lg:grid-rows-2">

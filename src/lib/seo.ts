@@ -87,7 +87,7 @@ export function getPageMeta(pathname: string): PageMeta {
     if (s) {
       const d = SERVICE_DETAILS[s.id];
       return {
-        title: suffix(`${s.title} in Southeast Asia`),
+        title: suffix(d.seoTitle),
         description: d.intro,
         canonical: url(path),
         jsonLd: graph(organization, {
@@ -119,6 +119,7 @@ export function getPageMeta(pathname: string): PageMeta {
 
   const fixed: Record<string, [string, string]> = {
     '/about': ['About', `${SITE.name} helps small and growing product businesses sell into Southeast Asia, without a legal department.`],
+    '/compare': ['Export lawyer options for Southeast Asia compared', 'Going it alone, a local firm in each country, a large international firm, or one trade counsel on fixed fees: when each makes sense for a small exporter entering ASEAN.'],
     '/team': ['Our team', 'A small team of lawyers in Singapore and Kuala Lumpur. The person on your first call stays on your file to the end.'],
     '/insights': ['Insights', 'Plain-English guides to ASEAN trade rules for small exporters.'],
     '/privacy': ['Privacy policy', `How ${SITE.name} handles personal data.`],
@@ -139,6 +140,7 @@ export function prerenderPaths(): string[] {
     '/markets',
     ...MARKETS.map((m) => `/markets/${m.code.toLowerCase()}`),
     '/about',
+    '/compare',
     '/team',
     '/insights',
     '/privacy',

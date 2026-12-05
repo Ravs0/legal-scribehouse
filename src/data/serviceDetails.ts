@@ -7,6 +7,8 @@ export interface ServiceDetail {
   /** Matching service code in the workspace (matters.service). */
   code: 'market-entry' | 'contracts' | 'customs-fta' | 'registration' | 'trademark-ip' | 'disputes';
   intro: string;
+  /** Page title in the words buyers search with (title tag; the H1 stays the service name). */
+  seoTitle: string;
   forWho: string[];
   steps: { title: string; copy: string }[];
   youGet: string[];
@@ -19,7 +21,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   structure: {
     slug: 'market-entry-structure',
     code: 'market-entry',
-    intro: 'Before you sign with anyone, decide how you will sell: through a distributor, an agent, or a company of your own. Each choice changes your tax, your liability and how much control you keep.',
+    intro:
+      'Before you sign with anyone in an ASEAN market, decide how you will sell: through a distributor, an agent, or a company of your own. Each choice changes your tax, your liability and how much control you keep. We compare the options for your product and markets, and recommend one.',
+    seoTitle: 'Distributor, agent or own company in Southeast Asia?',
     forWho: ['Brands choosing their first ASEAN market', 'Exporters with an offer from a distributor', 'Businesses outgrowing a distributor'],
     steps: [
       { title: 'Scoping call', copy: 'Product, volumes, markets and the offers already on the table.' },
@@ -33,7 +37,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   contracts: {
     slug: 'export-contracts',
     code: 'contracts',
-    intro: 'Distribution, agency and supply agreements that say who does what, what happens if it goes wrong, and how you get paid. Written for your market, not copied from a template.',
+    intro:
+      'A distributor\'s template contract usually protects the distributor. We review their draft or write yours: exclusivity, minimum orders, Incoterms, payment, termination, and who keeps the registrations and the brand if the relationship ends. Written for your market, not copied from a template.',
+    seoTitle: 'Distribution and supply agreements for ASEAN exports',
     forWho: ['Exporters signing a first distributor', 'Brands renegotiating exclusivity or minimums', 'Anyone handed a counterparty’s template'],
     steps: [
       { title: 'Review or draft', copy: 'We review their draft or write yours, with the clauses that matter in that market.' },
@@ -47,7 +53,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   customs: {
     slug: 'customs-hs-codes-ftas',
     code: 'customs-fta',
-    intro: 'The right tariff code at the destination, the permits that code triggers, and the lowest lawful duty, including free trade agreement rates you may not be claiming.',
+    intro:
+      'The right tariff code at the destination decides your duty and which permits you need. We classify each product for each market, check whether it qualifies for ATIGA, RCEP or CPTPP rates, and set up the origin paperwork so you can rely on the lower rate.',
+    seoTitle: 'HS codes and FTA duty savings for ASEAN exports',
     forWho: ['Exporters shipping to a new market', 'Businesses paying full duty on regional trade', 'Anyone whose goods were held at the border'],
     steps: [
       { title: 'Classify', copy: 'Tariff line for each product in each destination, with the reasoning written down.' },
@@ -61,7 +69,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   registration: {
     slug: 'product-registration',
     code: 'registration',
-    intro: 'Food, cosmetics, supplements and medical devices usually need a registration or notification before they can be sold. We map the requirement, choose the licence holder with you, and get it filed.',
+    intro:
+      'Food, cosmetics, supplements and medical devices usually need a registration or notification before they can be sold in ASEAN markets. We map what each product needs in each country, choose the licence holder with you so control stays with you, and get it filed.',
+    seoTitle: 'Register food, cosmetics and medical devices in Southeast Asia',
     forWho: ['Cosmetics and personal care brands', 'Food, beverage and supplement makers', 'Medical device companies'],
     steps: [
       { title: 'Map', copy: 'What each product needs in each market, and who can hold the licence.' },
@@ -75,7 +85,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   ip: {
     slug: 'trademark-ip',
     code: 'trademark-ip',
-    intro: 'Most ASEAN markets are first-to-file. We file your marks before you meet distributors, directly or through the Madrid system, and deal with objections along the way.',
+    intro:
+      'Most ASEAN markets are first-to-file: whoever files first owns the mark, even a distributor. We run clearance searches and file your marks before you meet distributors, nationally or through the Madrid system, whichever is cheaper and safer, and deal with objections along the way.',
+    seoTitle: 'Register your trademark before entering ASEAN',
     forWho: ['Brands entering any new market', 'Businesses whose mark was filed by someone else', 'Companies licensing their brand'],
     steps: [
       { title: 'Search', copy: 'Clearance searches in each target market.' },
@@ -89,7 +101,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   disputes: {
     slug: 'disputes-payment-risk',
     code: 'disputes',
-    intro: 'Dispute clauses that work across borders, payment terms that protect a first order, and a plan for when a buyer stops paying.',
+    intro:
+      'When a buyer stops paying or a distributor relationship breaks down, we assess your contract, your evidence and where you could enforce, then act: demand letters, negotiation, and arbitration or court where it is worth it. For new deals, we draft dispute clauses that work across borders and payment terms that protect a first order.',
+    seoTitle: 'Unpaid invoices and distributor disputes in ASEAN',
     forWho: ['Exporters with an unpaid invoice', 'Businesses agreeing terms with a new buyer', 'Anyone in a dispute with a distributor'],
     steps: [
       { title: 'Assess', copy: 'Your contract, your evidence and where you could enforce.' },

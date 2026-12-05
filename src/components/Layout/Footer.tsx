@@ -16,6 +16,7 @@ const Footer = () => (
         <div className="col-span-4 md:col-span-12 lg:col-span-3">
           <Wordmark />
           <p className="type-body-md mt-4 max-w-[36ch] text-muted-foreground">{SITE.tagline}</p>
+          <p className="type-body-sm mt-2 max-w-[36ch] text-muted-foreground">{SITE.blurb}</p>
           <div className="mt-4 lg:mt-6 lg:space-y-1">
             <a href={`mailto:${SITE.email}`} className="type-label-lg flex min-h-11 items-center hover:text-primary-ink lg:block lg:min-h-0">
               {SITE.email}
@@ -63,6 +64,7 @@ const Footer = () => (
             {[
               ['/services', 'Services'],
               ['/markets', 'Markets'],
+              ['/compare', 'Compare your options'],
               ['/team', 'Team'],
               ['/login', 'Client & team sign-in'],
               ['/privacy', 'Privacy'],
