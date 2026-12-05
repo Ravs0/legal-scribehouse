@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SITE_TITLE } from '@/config/site';
+import { applyPageMeta } from '@/lib/seo';
 
 /** Scrolls to #hash targets after navigation (waiting for the section to mount) or to the top on route change. */
 export const ScrollManager = () => {
   const { pathname, hash } = useLocation();
 
+  // Title, description and canonical follow the route (the prerendered HTML already has them for the first load).
   useEffect(() => {
-    document.title = SITE_TITLE;
-  }, []);
+    applyPageMeta(pathname);
+  }, [pathname]);
 
   useEffect(() => {
     if (!hash) {

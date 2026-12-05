@@ -34,7 +34,7 @@ import MarketsPage, { MarketDetail } from "./pages/MarketsPage";
 import TeamPage from "./pages/TeamPage";
 import LegalPage from "./pages/Legal";
 import { Outlet } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 
 // The workspace and portal load on demand, so public visitors never download them.
 const Login = lazy(() => import("./workspace/pages/Login"));
@@ -62,53 +62,66 @@ const SiteChrome = () => (
 
 const Loading = () => <div className="grid min-h-dvh place-items-center text-muted-foreground">Loading…</div>;
 
-const App = () => (
+/** Providers shared by the browser app and the build-time prerender (src/entry-server.tsx). */
+export const AppProviders = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
       <TooltipProvider>
         <Toaster />
         <Sonner position="bottom-right" />
-        <Router>
-          <ScrollManager />
-          <Suspense fallback={<Loading />}>
-            <Routes>
-              <Route path="/login" element={<Login />} />
-              <Route path="/workspace/*" element={<WorkspaceRoutes area="workspace" />} />
-              <Route path="/portal/*" element={<WorkspaceRoutes area="portal" />} />
-              <Route element={<SiteChrome />}>
-                <Route path="/" element={<Index />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/services/:slug" element={<ServiceDetail />} />
-                <Route path="/markets" element={<MarketsPage />} />
-                <Route path="/markets/:code" element={<MarketDetail />} />
-                <Route path="/team" element={<TeamPage />} />
-                <Route path="/privacy" element={<LegalPage doc="privacy" />} />
-                <Route path="/terms" element={<LegalPage doc="terms" />} />
-                <Route path="/disclaimer" element={<LegalPage doc="disclaimer" />} />
-                <Route path="/insights" element={<Insights />} />
-                <Route path="/insights/:id" element={<PostDetail />} />
-                <Route path="/posts" element={<Posts />} />
-                <Route path="/cases" element={<Cases />} />
-                <Route path="/statutes" element={<Statutes />} />
-                <Route path="/guides" element={<Guides />} />
-                <Route path="/briefings" element={<Briefings />} />
-                <Route path="/authors" element={<Authors />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/search" element={<Search />} />
-                <Route path="/categories/:category" element={<CategoryPage />} />
-                <Route path="/posts/:id" element={<PostDetail />} />
-                <Route path="/statute/:id" element={<PostDetail />} />
-                <Route path="/guide/:id" element={<PostDetail />} />
-                <Route path="/briefing/:id" element={<PostDetail />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </Router>
+        {children}
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>
+);
+
+export const AppRoutes = () => (
+  <>
+    <ScrollManager />
+    <Suspense fallback={<Loading />}>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/workspace/*" element={<WorkspaceRoutes area="workspace" />} />
+        <Route path="/portal/*" element={<WorkspaceRoutes area="portal" />} />
+        <Route element={<SiteChrome />}>
+          <Route path="/" element={<Index />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/markets" element={<MarketsPage />} />
+          <Route path="/markets/:code" element={<MarketDetail />} />
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/privacy" element={<LegalPage doc="privacy" />} />
+          <Route path="/terms" element={<LegalPage doc="terms" />} />
+          <Route path="/disclaimer" element={<LegalPage doc="disclaimer" />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/insights/:id" element={<PostDetail />} />
+          <Route path="/posts" element={<Posts />} />
+          <Route path="/cases" element={<Cases />} />
+          <Route path="/statutes" element={<Statutes />} />
+          <Route path="/guides" element={<Guides />} />
+          <Route path="/briefings" element={<Briefings />} />
+          <Route path="/authors" element={<Authors />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/categories/:category" element={<CategoryPage />} />
+          <Route path="/posts/:id" element={<PostDetail />} />
+          <Route path="/statute/:id" element={<PostDetail />} />
+          <Route path="/guide/:id" element={<PostDetail />} />
+          <Route path="/briefing/:id" element={<PostDetail />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
+  </>
+);
+
+const App = () => (
+  <AppProviders>
+    <Router>
+      <AppRoutes />
+    </Router>
+  </AppProviders>
 );
 
 export default App;
