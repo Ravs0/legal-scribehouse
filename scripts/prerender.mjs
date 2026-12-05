@@ -8,7 +8,7 @@
  *
  * Needs: dist/ (client build) and dist-server/entry-server.js (`vite build --ssr src/entry-server.tsx`).
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -40,7 +40,7 @@ console.error = (msg, ...rest) => {
   consoleError(msg, ...rest);
 };
 
-const { render, getPageMeta, prerenderPaths, SITE_URL } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const { render, getPageMeta, prerenderPaths, SITE_URL, BLOG_POSTS } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 // Unprerendered shell for every other URL (workspace, portal, articles): vercel.json rewrites to it, so those
@@ -93,4 +93,10 @@ writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
 rmSync(serverDir, { recursive: true, force: true });
 console.log(`prerender: wrote ${paths.length - failed.length}/${paths.length} pages and sitemap.xml`);
+for (const post of BLOG_POSTS) {
+  if (post.image && !existsSync(join(dist, post.image))) {
+    console.error(`prerender: /blog/${post.slug} uses image ${post.image}, which is not in public/`);
+    process.exitCode = 1;
+  }
+}
 if (failed.length) process.exitCode = 1;

@@ -1,8 +1,3 @@
-/**
- * The blog: one Markdown file per post in src/content/blog/. See src/content/blog/README.md for how to add one.
- * Posts are bundled at build time, so every post is prerendered to static HTML (readable by search engines and AI
- * assistants) and needs no database.
- */
 import { markdownToHtml } from '@/lib/markdown';
 import { TEAM } from '@/data/team';
 
@@ -41,18 +36,35 @@ function parse(raw: string): { fields: Record<string, string>; body: string } {
   return { fields, body: m[2] };
 }
 
+const REQUIRED = ['title', 'summary', 'author', 'date'] as const;
+const OPTIONAL = ['tags', 'image', 'imageAlt', 'imageCredit', 'imageCreditUrl', 'imageLicense', 'imageLicenseUrl'] as const;
+const KNOWN: readonly string[] = [...REQUIRED, ...OPTIONAL];
+
+/** Fails the build with a message naming the file and the problem. */
+function check(file: string, f: Record<string, string>) {
+  const fail = (msg: string) => { throw new Error(`${file}: ${msg}`); };
+  for (const k of REQUIRED) if (!f[k]) fail(`missing "${k}"`);
+  for (const k of Object.keys(f)) if (!KNOWN.includes(k)) fail(`unknown field "${k}". Allowed: ${KNOWN.join(', ')}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) fail(`date must be YYYY-MM-DD, got "${f.date}"`);
+  if (!TEAM.some((p) => p.name === f.author)) fail(`author "${f.author}" is not in src/data/team.ts`);
+  if (f.image && !f.image.startsWith('/blog/')) fail('image must be a file in public/blog/, written as /blog/<name>');
+  if (f.image && !f.imageAlt) fail('image needs imageAlt');
+  if (f.imageLicense && !f.imageCredit) fail('imageLicense needs imageCredit (most free licences require attribution)');
+}
+
 export const BLOG_POSTS: BlogPost[] = Object.entries(files)
   .map(([path, raw]) => {
     const { fields: f, body } = parse(raw);
+    check(path, f);
     const slug = path.split('/').pop()!.replace(/\.md$/, '');
     const words = body.split(/\s+/).filter(Boolean).length;
     return {
       slug,
-      title: f.title ?? slug,
-      summary: f.summary ?? '',
-      author: f.author ?? '',
+      title: f.title,
+      summary: f.summary,
+      author: f.author,
       authorRole: TEAM.find((p) => p.name === f.author)?.role,
-      date: f.date ?? '',
+      date: f.date,
       image: f.image,
       imageAlt: f.imageAlt,
       imageCredit: f.imageCredit,
@@ -64,7 +76,6 @@ export const BLOG_POSTS: BlogPost[] = Object.entries(files)
       readingTime: Math.max(1, Math.round(words / 220)),
     };
   })
-  .filter((p) => p.title && p.date)
   .sort((a, b) => b.date.localeCompare(a.date));
 
 export const getBlogPost = (slug?: string) => BLOG_POSTS.find((p) => p.slug === slug);

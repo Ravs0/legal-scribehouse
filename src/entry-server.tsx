@@ -7,6 +7,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import { AppProviders, AppRoutes } from './App';
 
 export { getPageMeta, prerenderPaths, SITE_URL } from './lib/seo';
+export { BLOG_POSTS } from './lib/blog';
 
 export function render(url: string): string {
   return renderToString(
